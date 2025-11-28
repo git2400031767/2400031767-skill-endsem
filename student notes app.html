@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Notes App</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        form { margin-bottom: 20px; }
+        input, button { margin: 5px; padding: 8px; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        th { background-color: #f2f2f2; }
+        .delete-btn, .edit-btn { background: #ff4444; color: white; border: none; padding: 5px 10px; cursor: pointer; }
+        .edit-btn { background: #4444ff; }
+    </style>
+</head>
+<body>
+    <h1>Student Notes App (CRUD Operations)</h1>
+    <form id="studentForm">
+        <input type="hidden" id="studentId">
+        <label>ID: <input type="number" id="id" required></label>
+        <label>Name: <input type="text" id="name" required></label>
+        <label>Grade: <input type="text" id="grade" required></label>
+        <button type="submit">Add/Update Student</button>
+        <button type="button" onclick="clearForm()">Clear</button>
+    </form>
+    <table id="studentTable">
+        <thead><tr><th>ID</th><th>Name</th><th>Grade</th><th>Actions</th></tr></thead>
+        <tbody></tbody>
+    </table>
+
+    <script>
+        let students = JSON.parse(localStorage.getItem('students')) || [];
+
+        function renderTable() {
+            const tbody = document.querySelector('#studentTable tbody');
+            tbody.innerHTML = '';
+            students.forEach((student, index) => {
+                const row = tbody.insertRow();
+                row.innerHTML = `
+                    <td>${student.id}</td>
+                    <td>${student.name}</td>
+                    <td>${student.grade}</td>
+                    <td>
+                        <button class="edit-btn" onclick="editStudent(${index})">Edit</button>
+                        <button class="delete-btn" onclick="deleteStudent(${index})">Delete</button>
+                    </td>
+                `;
+            });
+        }
+
+        function clearForm() {
+            document.getElementById('studentForm').reset();
+            document.getElementById('studentId').value = '';
+        }
+
+        function editStudent(index) {
+            const student = students[index];
+            document.getElementById('id').value = student.id;
+            document.getElementById('name').value = student.name;
+            document.getElementById('grade').value = student.grade;
+            document.getElementById('studentId').value = index;
+        }
+
+        function deleteStudent(index) {
+            if (confirm('Delete this student?')) {
+                students.splice(index, 1);
+                localStorage.setItem('students', JSON.stringify(students));
+                renderTable();
+            }
+        }
+
+        document.getElementById('studentForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const id = document.getElementById('id').value;
+            const name = document.getElementById('name').value;
+            const grade = document.getElementById('grade').value;
+            const index = document.getElementById('studentId').value;
+
+            if (index === '') {
+                // Create
+                students.push({ id: parseInt(id), name, grade });
+            } else {
+                // Update
+                students[index] = { id: parseInt(id), name, grade };
+            }
+
+            localStorage.setItem('students', JSON.stringify(students));
+            renderTable();
+            clearForm();
+        });
+
+        renderTable(); // Initial load
+    </script>
+</body>
+</html>

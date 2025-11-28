@@ -1,0 +1,87 @@
+front end skill sem in 1
+
+src/pages/Home.js
+import React from 'react';
+
+function Home() {
+  return <h1>Welcome to the Home Page</h1>;
+}
+
+export default Home;
+
+src/pages/Courses.js
+import React from 'react';
+
+function Courses() {
+  return <h1>Explore Our Courses</h1>;
+}
+
+export default Courses;
+
+src/pages/Contact.js
+import React from 'react';
+
+function Contact() {
+  return <h1>Contact Us</h1>;
+}
+
+export default Contact;
+
+
+src/components/Navbar.js
+import React from 'react';
+import { Link } from 'react-router-dom';
+import './Navbar.css'; // Optional: for styles
+
+function Navbar() {
+  return (
+    <nav>
+      <ul style={{ listStyle: 'none', display: 'flex', gap: '20px' }}>
+        <li><Link to="/">Home</Link></li>
+        <li><Link to="/courses">Courses</Link></li>
+        <li><Link to="/contact">Contact</Link></li>
+      </ul>
+    </nav>
+  );
+}
+
+export default Navbar;
+
+src/App.js
+import React from 'react';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+
+import Navbar from './components/Navbar';
+import Home from './pages/Home';
+import Courses from './pages/Courses';
+import Contact from './pages/Contact';
+
+function App() {
+  return (
+    <Router>
+      <div>
+        <Navbar />
+        <div style={{ padding: '20px' }}>
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/courses" element={<Courses />} />
+            <Route path="/contact" element={<Contact />} />
+          </Routes>
+        </div>
+      </div>
+    </Router>
+  );
+}
+
+export default App;
+
+npm start
+
+
+Open http://localhost:3000 — you should see the navigation bar at the top and working routes for:
+
+/ → Home
+
+/courses → Courses
+
+/contact → Contact

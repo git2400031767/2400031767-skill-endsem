@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Student Notes App</title>
+  <style>
+    body { font-family: Arial; padding: 20px; }
+    #notesList div { 
+      background: #f2f2f2; margin: 10px 0; padding: 10px;
+      display: flex; justify-content: space-between; border-radius: 5px;
+    }
+    button { margin-left: 5px; }
+  </style>
+</head>
+<body>
+
+  <h2>Student Notes App</h2>
+
+  <input type="text" id="noteInput" placeholder="Enter note..." />
+  <button onclick="addNote()">Add Note</button>
+
+  <h3>Saved Notes</h3>
+  <div id="notesList"></div>
+
+<script>
+  let notes = JSON.parse(localStorage.getItem("notes")) || [];
+
+  function addNote() {
+    let input = document.getElementById("noteInput").value;
+    if (input.trim() === "") return alert("Enter a note!");
+    notes.push(input);
+    localStorage.setItem("notes", JSON.stringify(notes));
+    document.getElementById("noteInput").value = "";
+    displayNotes();
+  }
+
+  function displayNotes() {
+    let list = document.getElementById("notesList");
+    list.innerHTML = "";
+    notes.forEach((note, index) => {
+      list.innerHTML += `
+        <div>
+          <span>${note}</span>
+          <span>
+            <button onclick="editNote(${index})">Edit</button>
+            <button onclick="deleteNote(${index})">Delete</button>
+          </span>
+        </div>`;
+    });
+  }
+
+  function deleteNote(index) {
+    notes.splice(index, 1);
+    localStorage.setItem("notes", JSON.stringify(notes));
+    displayNotes();
+  }
+
+  function editNote(index) {
+    let updated = prompt("Update note:", notes[index]);
+    if (updated !== null) {
+      notes[index] = updated;
+      localStorage.setItem("notes", JSON.stringify(notes));
+      displayNotes();
+    }
+  }
+
+  displayNotes();
+</script>
+
+</body>
+</html>
